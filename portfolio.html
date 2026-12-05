@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta name="theme-color" content="#0F0B17">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio webspawn.pl – strony internetowe, które już zrobiłem. Zobacz realizacje na żywo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23111111%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-family=%27Arial,sans-serif%27 font-weight=%27900%27 font-size=%2738%27 text-anchor=%27middle%27 fill=%27%239B6BFF%27%3Ew%3C/text%3E%3C/svg%3E">
+<title>Portfolio – webspawn.pl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0F0B17}
+a{color:#F5F3FA}a:hover{color:#CFC8DD}
+@keyframes ws-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ws-pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ws-out{to{opacity:0;visibility:hidden}}
+.ws-loader{position:fixed;inset:0;z-index:9999;background:#0F0B17;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;pointer-events:none;animation:ws-out .3s ease .55s forwards}
+.ws-logo{animation:ws-pop .3s ease both}
+.ws-track{width:200px;height:6px;background:#2A2238;border-radius:999px;overflow:hidden}
+.ws-fill{display:block;height:100%;background:#9B6BFF;transform-origin:left;animation:ws-bar .5s cubic-bezier(.65,0,.25,1) .05s both}
+@media (prefers-reduced-motion: reduce){.ws-loader{animation:ws-out .2s ease .3s forwards}.ws-logo,.ws-fill{animation:none}}
+.ws-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid #F5F3FA;border-radius:999px;background:transparent;color:#F5F3FA;cursor:pointer;padding:0}
+.ws-burger path{transition:transform .2s ease;transform-origin:12px 12px}
+.ws-header.open .ws-burger .l1{transform:translateY(5px) rotate(45deg)}
+.ws-header.open .ws-burger .l2{transform:translateY(-5px) rotate(-45deg)}
+@media (max-width: 640px){
+.ws-header{padding:16px 20px!important;row-gap:10px!important}
+.ws-brand{order:1}
+.ws-cta{order:2;padding:10px 18px!important;font-size:14px}
+.ws-burger{display:flex!important;order:3}
+.ws-nav{order:4;width:100%;margin-left:0!important;display:none!important;flex-direction:column;align-items:stretch!important;gap:0!important;font-size:18px!important;border-top:1px solid #2A2238;padding-top:6px}
+.ws-nav a{padding:14px 0!important;border-bottom:1px solid #2A2238}
+.ws-nav a:last-child{border-bottom:0}
+.ws-header.open .ws-nav{display:flex!important}
+.ws-cta{margin-left:auto!important}
+.ws-hero{padding:40px 20px 64px!important;gap:22px!important}
+.ws-hero h1{font-size:clamp(2rem,9vw,2.5rem)!important;letter-spacing:-0.035em!important}
+.ws-hero p{font-size:17px!important}
+.ws-sec{padding-top:64px!important;padding-bottom:64px!important;padding-left:20px!important;padding-right:20px!important}
+.ws-about{padding:0 20px 64px!important}
+.ws-tile{flex:1 1 100%!important;aspect-ratio:auto!important;padding:28px 0;font-size:30px!important;border-radius:20px!important}
+.ws-card{padding:24px!important}
+}
+.ws-cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:9000;max-width:560px;margin-left:auto;background:#171221;border:1px solid #2A2238;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.55);padding:20px 22px;display:flex;flex-direction:column;gap:14px;color:#CFC8DD;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.55;transform:translateY(140%);opacity:0;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.ws-cookie.show{transform:none;opacity:1}
+.ws-cookie strong{color:#F5F3FA;font-family:Archivo,sans-serif;font-size:17px}
+.ws-cookie a{color:#B79CFF}
+.ws-cookie-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ws-cookie button{font:inherit;font-weight:600;font-size:15px;background:#7C4DFF;color:#FFFFFF;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;min-height:44px}
+.ws-cookie button:hover{background:#8B61FF}
+@media (max-width:640px){.ws-cookie{left:12px;right:12px;bottom:12px;padding:18px}}
+.ws-foot-links{display:flex;flex-wrap:wrap;gap:6px 18px}
+.ws-foot-links a,.ws-foot-links button{color:#A39BB5;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.ws-foot-links a:hover,.ws-foot-links button:hover{color:#F5F3FA}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #EDEAF3; background: #0F0B17; min-height: 100vh">
+<div class="ws-loader" aria-hidden="true">
+<div class="ws-logo" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 44px; color: #F5F3FA; letter-spacing: -0.03em">webspawn<span style="background: #7C4DFF; padding: 0 6px; margin-left: 3px">.pl</span></div>
+<div class="ws-track"><span class="ws-fill"></span></div>
+</div>
+
+<header class="ws-header" style="max-width: 1160px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+<a class="ws-brand" href="index.html" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px; color: #F5F3FA; text-decoration: none; letter-spacing: -0.02em">webspawn<span style="background: #7C4DFF; padding: 0 4px; margin-left: 2px">.pl</span></a>
+<nav class="ws-nav" id="ws-menu" aria-label="Menu" style="margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 15px; font-weight: 500">
+<a href="index.html" style="color: #CFC8DD; text-decoration: none; padding: 12px 0">Strona główna</a>
+<a href="portfolio.html" aria-current="page" style="color: #F5F3FA; font-weight: 700; text-decoration: underline; text-decoration-color: #9B6BFF; text-decoration-thickness: 4px; text-underline-offset: 6px; padding: 12px 0">Portfolio</a>
+</nav>
+<a class="ws-cta" href="index.html#kontakt" style="margin-left: 12px; color: #FFFFFF; background: #7C4DFF; text-decoration: none; padding: 12px 22px; border-radius: 999px; font-weight: 600">Napisz</a>
+<button class="ws-burger" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="ws-menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 17h16"/></svg></button>
+</header>
+
+<section class="ws-hero" style="max-width: 1160px; margin: 0 auto; padding: 80px 24px 56px; display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(2.8rem, 7vw, 5.6rem); line-height: 0.98; letter-spacing: -0.04em; color: #F5F3FA">Portfolio</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #B9B2C8; max-width: 38rem">Strony, które już zrobiłem. Kliknij i zobacz, jak działają na żywo.</p>
+</section>
+
+<section style="padding: 0 24px 104px">
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px">
+
+<article style="flex: 1 1 440px; background: #171221; border: 1px solid #2A2238; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<div style="aspect-ratio: 16 / 9; background: #211A30; display: flex; align-items: center; justify-content: center; color: #A39BB5; font-size: 14px">[ZRZUT EKRANU exsi390.pl]</div>
+<div style="padding: 28px 32px 32px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -0.02em; color: #F5F3FA">exsi390.pl</h2>
+<p style="margin: 0; line-height: 1.6; color: #B9B2C8">Osobiste portfolio twórcy, który robi serwery Minecraft, boty na Discorda, strony i grafiki. Każda usługa ma swoją podstronę z projektami.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: #CFC8DD; background: #251D35; border-radius: 999px; padding: 6px 12px">Portfolio</span>
+<span style="font-size: 13px; font-weight: 600; color: #CFC8DD; background: #251D35; border-radius: 999px; padding: 6px 12px">Gaming</span>
+</div>
+<a href="https://exsi390.pl" style="align-self: flex-start; margin-top: 8px; font-weight: 600; font-size: 16px; background: #7C4DFF; color: #FFFFFF; text-decoration: none; padding: 14px 26px; border-radius: 999px">Zobacz stronę</a>
+</div>
+</article>
+
+<article style="flex: 1 1 440px; background: #171221; border: 1px solid #2A2238; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<div style="aspect-ratio: 16 / 9; background: #211A30; display: flex; align-items: center; justify-content: center; color: #A39BB5; font-size: 14px">[ZRZUT EKRANU proservermakers.pl]</div>
+<div style="padding: 28px 32px 32px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -0.02em; color: #F5F3FA">Pro Server Makers</h2>
+<p style="margin: 0; line-height: 1.6; color: #B9B2C8">Strona, na której zamawia się serwery Minecraft i Discord, strony oraz grafiki. Ma cennik, portfolio i formularz wyceny.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: #CFC8DD; background: #251D35; border-radius: 999px; padding: 6px 12px">Usługi</span>
+<span style="font-size: 13px; font-weight: 600; color: #CFC8DD; background: #251D35; border-radius: 999px; padding: 6px 12px">Cennik i wycena</span>
+</div>
+<a href="https://proservermakers.pl" style="align-self: flex-start; margin-top: 8px; font-weight: 600; font-size: 16px; background: #7C4DFF; color: #FFFFFF; text-decoration: none; padding: 14px 26px; border-radius: 999px">Zobacz stronę</a>
+</div>
+</article>
+
+</div>
+<div style="max-width: 1160px; margin: 56px auto 0; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; background: #7C4DFF; border-radius: 24px; padding: 32px 36px">
+<p style="margin: 0; font-family: Archivo, sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF">Chcesz być następny?</p>
+<a href="index.html#kontakt" style="font-weight: 600; font-size: 17px; color: #FFFFFF; background: #0F0B17; text-decoration: none; padding: 16px 28px; border-radius: 999px">Napisz do mnie</a>
+</div>
+</section>
+
+<footer style="max-width: 1160px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; color: #A39BB5; font-size: 14px; border-top: 1px solid #2A2238">
+<span>© 2026 webspawn.pl · Ksawery</span>
+<span class="ws-foot-links"><a href="polityka.html">Polityka prywatności i cookies</a><button type="button" id="ws-cookie-again">Ustawienia cookie</button></span>
+</footer>
+
+</div>
+<script>
+(function(){
+  var h=document.querySelector('.ws-header'), b=h&&h.querySelector('.ws-burger'); if(!b) return;
+  function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Zamknij menu':'Otwórz menu');}
+  b.addEventListener('click',function(){set(!h.classList.contains('open'));});
+  h.querySelectorAll('.ws-nav a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+})();
+</script>
+<div class="ws-cookie" id="ws-cookie" role="dialog" aria-live="polite" aria-label="Informacja o plikach cookie" hidden>
+<strong>Pliki cookie</strong>
+<span>Ta strona nie używa cookie do śledzenia ani reklam. Korzysta tylko z tego, co niezbędne do działania, np. czcionek i formularza wyceny. Szczegóły znajdziesz w <a href="polityka.html">polityce prywatności i cookies</a>.</span>
+<div class="ws-cookie-row"><button type="button" id="ws-cookie-ok">Rozumiem</button></div>
+</div>
+<script>
+(function(){
+  var KEY='ws-cookie-ok', box=document.getElementById('ws-cookie'); if(!box) return;
+  var seen=false; try{seen=localStorage.getItem(KEY)==='1'}catch(e){}
+  function open(){box.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){box.classList.add('show')})});}
+  function close(){box.classList.remove('show');setTimeout(function(){box.hidden=true},500);try{localStorage.setItem(KEY,'1')}catch(e){}}
+  if(!seen) setTimeout(open,1200);
+  document.getElementById('ws-cookie-ok').addEventListener('click',close);
+  var again=document.getElementById('ws-cookie-again'); if(again) again.addEventListener('click',open);
+})();
+</script>
+</body>
+</html>
